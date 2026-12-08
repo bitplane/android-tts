@@ -1,0 +1,16 @@
+[
+  {
+    "id": "arthur-demo",
+    "name": "Arthur",
+    "description": "Temporary demo · Piper Medium",
+    "model": "./demo/arthur/arthur.onnx",
+    "config": "./demo/arthur/arthur.onnx.json"
+  },
+  {
+    "id": "dutch-demo",
+    "name": "Dutch",
+    "description": "Temporary demo · Piper Medium",
+    "model": "./demo/dutch/dutch.onnx",
+    "config": "./demo/dutch/dutch.onnx.json"
+  }
+]
