@@ -1,0 +1,18 @@
+[
+  {
+    "id": "lessac",
+    "name": "Lessac",
+    "description": "English (US) · Piper Medium",
+    "model": "https://huggingface.co/rhasspy/piper-voices/resolve/b145f2ac26522d6a2ccde0164b7b0e48b1e3199c/en/en_US/lessac/medium/en_US-lessac-medium.onnx",
+    "config": "https://huggingface.co/rhasspy/piper-voices/resolve/b145f2ac26522d6a2ccde0164b7b0e48b1e3199c/en/en_US/lessac/medium/en_US-lessac-medium.onnx.json",
+    "source": "https://huggingface.co/rhasspy/piper-voices/blob/b145f2ac26522d6a2ccde0164b7b0e48b1e3199c/en/en_US/lessac/medium/MODEL_CARD"
+  },
+  {
+    "id": "ryan",
+    "name": "Ryan",
+    "description": "English (US) · Piper Medium",
+    "model": "https://huggingface.co/rhasspy/piper-voices/resolve/b145f2ac26522d6a2ccde0164b7b0e48b1e3199c/en/en_US/ryan/medium/en_US-ryan-medium.onnx",
+    "config": "https://huggingface.co/rhasspy/piper-voices/resolve/b145f2ac26522d6a2ccde0164b7b0e48b1e3199c/en/en_US/ryan/medium/en_US-ryan-medium.onnx.json",
+    "source": "https://huggingface.co/rhasspy/piper-voices/blob/b145f2ac26522d6a2ccde0164b7b0e48b1e3199c/en/en_US/ryan/medium/MODEL_CARD"
+  }
+]

@@ -1,0 +1,64 @@
+:root {
+  color-scheme: dark;
+  font: 100%/1.55 system-ui, sans-serif;
+  --background: #101722;
+  --surface: #182232;
+  --input: #111b2a;
+  --border: #35465d;
+  --text: #f3f6fa;
+  --secondary: #bbc8d8;
+  --blue: #8ed9dd;
+  --radius: .9rem;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--background); color: var(--text); }
+.header, main { width: min(72rem, calc(100% - 2.5rem)); margin-inline: auto; }
+.header { display: flex; justify-content: space-between; align-items: center; padding: 1.25rem 0; border-bottom: 1px solid var(--border); gap: 1rem; }
+a, button, textarea, input { color: inherit; font: inherit; }
+.brand, .source-link { text-decoration: none; }
+.brand { display: flex; align-items: center; gap: .65rem; font-weight: 700; letter-spacing: -.025em; }
+.brand-mark { display: flex; gap: .18rem; align-items: center; height: 1.4rem; }
+.brand-mark i { width: .2rem; height: 45%; background: var(--blue); border-radius: 1rem; }
+.brand-mark i:nth-child(2) { height: 76%; } .brand-mark i:nth-child(3) { height: 100%; } .brand-mark i:nth-child(4) { height: 60%; }
+.source-link, .text-link { color: var(--blue); font-size: .9rem; }
+.source-link:hover, .text-link:hover { text-decoration: underline; }
+.intro { margin: clamp(2rem, 8vw, 5rem) 0 2rem; }
+h1, h2, p { margin: 0; }
+h1 { font-size: clamp(2.8rem, 8vw, 5.2rem); letter-spacing: -.075em; line-height: .99; font-weight: 720; }
+.intro p { color: var(--secondary); margin-top: .85rem; font-size: clamp(1rem, 2vw, 1.2rem); }
+.workspace { display: grid; grid-template-columns: minmax(15rem, .72fr) minmax(0, 1.8fr); gap: 1rem; align-items: start; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: clamp(1rem, 3vw, 1.7rem); min-width: 0; }
+h2, .section-heading label { font-size: 1rem; font-weight: 700; }
+.voice-list { display: grid; gap: .5rem; margin: .8rem 0; }
+.voice { border: 1px solid var(--border); background: var(--input); border-radius: .55rem; text-align: left; padding: .65rem .8rem; cursor: pointer; width: 100%; }
+.voice[aria-pressed="true"] { border-color: var(--blue); box-shadow: inset .2rem 0 var(--blue); }
+.voice strong, .voice small { display: block; overflow-wrap: anywhere; }
+.voice small { color: var(--secondary); font-size: .865rem; }
+details { margin-top: 1rem; padding-top: .9rem; border-top: 1px solid var(--border); }
+summary { cursor: pointer; color: var(--blue); font-size: .9rem; }
+#import-form { display: grid; gap: .5rem; margin-top: .6rem; }
+#import-form label { font-size: .875rem; }
+#import-form input { max-width: 100%; font-size: .85rem; }
+.section-heading { display: flex; justify-content: space-between; gap: .75rem; align-items: baseline; }
+#characters { color: var(--secondary); font-size: .875rem; white-space: nowrap; }
+textarea { width: 100%; padding: 1rem; background: var(--input); border: 1px solid var(--border); border-radius: .6rem; margin: .65rem 0; resize: vertical; min-height: 7.6rem; }
+.presets, .synthesis { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem; }
+.synthesis { margin-top: 1.4rem; gap: .8rem; }
+.synthesis label { color: var(--secondary); font-size: .9rem; white-space: nowrap; }
+.synthesis output { color: var(--text); font-variant-numeric: tabular-nums; }
+input[type="range"] { accent-color: var(--blue); min-width: 5rem; max-width: 9rem; flex: 1; }
+.primary, .presets button, .button { cursor: pointer; padding: .45rem .75rem; border-radius: .45rem; border: 1px solid var(--border); background: var(--input); }
+.primary { margin-left: auto; background: var(--blue); color: #101d26; border-color: var(--blue); font-weight: 750; padding: .6rem 1rem; }
+.presets button { color: var(--secondary); font-size: .875rem; }
+button:hover:not(:disabled) { border-color: var(--blue); }
+button:disabled { opacity: .5; cursor: default; }
+:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+#status { color: var(--secondary); margin-top: .9rem; min-height: 1.45em; font-size: .9rem; }
+#status.error { color: #ffc2ac; }
+.result { border-top: 1px solid var(--border); margin-top: 1rem; padding-top: 1rem; }
+canvas { display: block; width: 100%; height: 4rem; margin: .7rem 0; }
+audio { width: 100%; display: block; }
+footer { color: var(--secondary); padding: 1.25rem 0 2rem; font-size: .9rem; }
+[hidden] { display: none !important; }
+@media (max-width: 690px) { .workspace { grid-template-columns: 1fr; } .intro { margin-top: 2.6rem; } }
+@media (max-width: 420px) { .primary { margin-left: 0; width: 100%; } }

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Try importable text-to-speech voices in your browser.">
+  <meta name="theme-color" content="#101722">
+  <title>Android TTS · Voice demo</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./app.js" type="module"></script>
+</head>
+<body>
+  <header class="header">
+    <a class="brand" href="./"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span> Android TTS</a>
+    <a class="source-link" href="https://github.com/bitplane/android-tts">GitHub</a>
+  </header>
+  <main>
+    <div class="intro">
+      <h1>Try a voice.</h1>
+      <p>Choose a voice, enter text, and synthesize it in your browser.</p>
+    </div>
+    <div class="workspace">
+      <aside class="panel voices" aria-label="Voices">
+        <h2>Voices</h2>
+        <div id="voices" class="voice-list"></div>
+        <a id="voice-source" class="text-link" hidden>Voice source</a>
+        <button id="play-sample" type="button" class="button" hidden>Play sample</button>
+        <details>
+          <summary>Load a local Piper voice</summary>
+          <form id="import-form">
+            <label for="model">ONNX model</label><input id="model" type="file" accept=".onnx" required>
+            <label for="config">Voice configuration</label><input id="config" type="file" accept=".json,application/json" required>
+            <button class="button" type="submit">Add voice</button>
+          </form>
+        </details>
+      </aside>
+      <section class="panel studio" aria-label="Text-to-speech player">
+        <div class="section-heading">
+          <label for="text">Text to read</label>
+          <span id="characters"></span>
+        </div>
+        <textarea id="text" maxlength="1500" rows="6">The rain had stopped by morning. We took the road north and followed it until the trees began to thin.</textarea>
+        <div class="presets" aria-label="Example text">
+          <button type="button" data-preset="narration">Narration</button>
+          <button type="button" data-preset="dialogue">Dialogue</button>
+          <button type="button" data-preset="numbers">Numbers</button>
+        </div>
+        <div class="synthesis">
+          <label for="speed">Speech speed <output id="speed-value" for="speed">1.00×</output></label>
+          <input type="range" id="speed" min=".65" max="1.4" step=".05" value="1">
+          <button class="primary" type="button" id="generate" disabled>Generate speech</button>
+        </div>
+        <p id="status" role="status" aria-live="polite">Loading voices…</p>
+        <div class="result" id="result" hidden>
+          <div class="section-heading"><h2 id="result-title">Audio</h2><a class="text-link" id="download" download="speech.wav">Download WAV</a></div>
+          <canvas id="waveform" width="600" height="64" aria-hidden="true"></canvas>
+          <audio id="player" controls preload="metadata"></audio>
+        </div>
+      </section>
+    </div>
+    <footer>Models run in your browser. The first generation downloads the selected voice and audio runtime.</footer>
+  </main>
+</body>
+</html>
